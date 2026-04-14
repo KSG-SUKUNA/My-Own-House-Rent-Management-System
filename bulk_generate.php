@@ -4,8 +4,9 @@ check_login();
 
 $msg = '';
 
-$month = date('n');
-$year = date('Y');
+// ✅ UPDATED: allow custom month/year
+$month = isset($_POST['month']) ? (int)$_POST['month'] : date('n');
+$year = isset($_POST['year']) ? (int)$_POST['year'] : date('Y');
 
 // SAVE
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
@@ -124,6 +125,33 @@ include 'layout_top.php';
 <?php endif; ?>
 
 <form method="post">
+
+<!-- ✅ NEW: Month & Year Selector -->
+<div class="row mb-3">
+
+    <div class="col-md-3">
+        <label>Select Month</label>
+        <select name="month" class="form-control" required>
+            <?php for($m=1; $m<=12; $m++): ?>
+                <option value="<?php echo $m; ?>" <?php if($m == $month) echo 'selected'; ?>>
+                    <?php echo date('F', mktime(0,0,0,$m,1)); ?>
+                </option>
+            <?php endfor; ?>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <label>Select Year</label>
+        <select name="year" class="form-control" required>
+            <?php for($y = date('Y') - 2; $y <= date('Y') + 2; $y++): ?>
+                <option value="<?php echo $y; ?>" <?php if($y == $year) echo 'selected'; ?>>
+                    <?php echo $y; ?>
+                </option>
+            <?php endfor; ?>
+        </select>
+    </div>
+
+</div>
 
 <textarea 
 name="paste" 
