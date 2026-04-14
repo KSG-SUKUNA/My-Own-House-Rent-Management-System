@@ -74,7 +74,7 @@ include 'layout_top.php';
 <div class="text-muted">Monthly collection, due, rent, water, gas, garbage, damage and electricity overview.</div>
 
 <form method="get" class="d-flex gap-2 mt-2">
-<select name="m" class="form-select" style="width:150px;">
+<select name="m" class="form-select" style="width:150px;" onchange="this.form.submit()">
 <?php for($i=1;$i<=12;$i++): ?>
 <option value="<?php echo $i; ?>" <?php echo ($m==$i)?'selected':''; ?>>
 <?php echo month_name_en($i); ?>
@@ -82,9 +82,9 @@ include 'layout_top.php';
 <?php endfor; ?>
 </select>
 
-<input name="y" value="<?php echo $y; ?>" class="form-control" style="width:100px;">
+<input name="y" value="<?php echo $y; ?>" class="form-control" style="width:100px;" onchange="this.form.submit()">
 
-<button class="btn btn-primary">Load</button>
+
 </form>
 
 </div>
