@@ -101,7 +101,7 @@ h4 {
 <h3>ইনভয়েস প্রিন্ট</h3>
 
 <form class="d-flex gap-2">
-    <select name="month" class="form-select">
+    <select name="month" class="form-select" onchange="this.form.submit()">
         <?php for($m=1;$m<=12;$m++): ?>
         <option value="<?php echo $m; ?>" <?php if($m==$month) echo 'selected'; ?>>
             <?php echo month_name_en($m); ?>
@@ -109,9 +109,9 @@ h4 {
         <?php endfor; ?>
     </select>
 
-    <input name="year" value="<?php echo $year; ?>" class="form-control">
+    <input name="year" value="<?php echo $year; ?>" class="form-control" onchange="this.form.submit()">
 
-    <button class="btn btn-primary">Load</button>
+    
     <button type="button" onclick="window.print()" class="btn btn-success">Print</button>
 </form>
 
